@@ -1,177 +1,149 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Join Bamboo Supply Co. on Discord." />
-  <title>Join BSC</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191b12">
+  <meta name="description" content="Bamboo Supply Co. is a friendly, IRL-first Foxhole regiment. Join us on Discord. Together We Build. Together We Stand.">
+  <meta property="og:title" content="Join BSC | Bamboo Supply Co.">
+  <meta property="og:description" content="Together We Build. Together We Stand.">
+  <meta property="og:image" content="https://joinbsc.github.io/poster.png">
+  <meta property="og:url" content="https://joinbsc.github.io/">
+  <title>Join BSC | Bamboo Supply Co.</title>
   <style>
     :root {
-      --page-bg: #11100d;
-      --hover: rgba(196, 223, 132, 0.28);
-      --hover-outline: rgba(220, 237, 160, 0.9);
-      --poster-min-width: 1080px;
+      color-scheme: dark;
+      --ink: #191b12;
+      --cream: #f0d7a2;
+      --olive: #bec66d;
+      --muted: #d3c59f;
     }
-
     * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--page-bg);
-      min-height: 100%;
-      width: 100%;
-      font-family: Arial, Helvetica, sans-serif;
-      overflow: auto;
-    }
-
     body {
-      min-width: min(100%, var(--poster-min-width));
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: radial-gradient(ellipse at center, #303325 0%, #171911 64%, #0d0e0a 100%);
+      font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--cream);
     }
-
     .stage {
-      width: 100%;
-      min-width: var(--poster-min-width);
+      min-height: 100vh;
+      min-height: 100svh;
       display: flex;
+      align-items: center;
       justify-content: center;
-      align-items: flex-start;
-      padding: 0;
     }
-
-    .poster-wrap {
-      position: relative;
-      width: min(100vw, 1408px);
-      min-width: var(--poster-min-width);
-      line-height: 0;
-      flex: 0 0 auto;
-    }
-
     .poster {
+      position: relative;
+      width: min(100%, 1536px, calc(100vh * 4 / 3));
+      width: min(100%, 1536px, calc(100svh * 4 / 3));
+      box-shadow: 0 0 80px #0009;
+    }
+    .poster img {
       display: block;
       width: 100%;
       height: auto;
       user-select: none;
       -webkit-user-drag: none;
     }
-
-    .hotspot {
+    .join-hotspot {
       position: absolute;
+      left: 41.3%;
+      top: 62.3%;
+      width: 33.85%;
+      height: 6.85%;
       display: block;
-      border-radius: 16px;
-      text-decoration: none;
+      border-radius: 3% / 20%;
+      cursor: pointer;
       outline: none;
-      background: transparent;
-      transition: background 0.2s ease, box-shadow 0.2s ease;
+      transition: box-shadow .18s ease, background-color .18s ease;
+      -webkit-tap-highlight-color: transparent;
     }
-
-    .hotspot:hover,
-    .hotspot:focus-visible {
-      background: var(--hover);
-      box-shadow: 0 0 0 2px var(--hover-outline) inset;
+    .join-hotspot:hover,
+    .join-hotspot:focus-visible {
+      background-color: #f3ffb133;
+      box-shadow: 0 0 0 2px #ecf1b6 inset, 0 0 26px #dce5a280;
     }
-
-    .join-btn {
-      left: 47.45%;
-      top: 55.65%;
-      width: 29.0%;
-      height: 7.45%;
-    }
-
-    .leave-btn {
-      left: 47.45%;
-      top: 64.15%;
-      width: 29.0%;
-      height: 7.0%;
-    }
-
+    .mobile-panel { display: none; }
     .sr-only {
       position: absolute;
       width: 1px;
       height: 1px;
       padding: 0;
-      margin: -1px;
       overflow: hidden;
-      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
       white-space: nowrap;
-      border: 0;
+    }
+    @media (max-width: 760px) and (orientation: portrait) {
+      body { background: #191b12; }
+      .stage {
+        min-height: 100svh;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+      }
+      .poster { width: 100%; }
+      .join-hotspot { min-height: 24px; }
+      .mobile-panel {
+        display: block;
+        width: min(100%, 540px);
+        padding: 24px 24px 38px;
+        text-align: center;
+      }
+      .mobile-panel h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        margin: 0 0 12px;
+        font-size: clamp(24px, 6vw, 35px);
+        line-height: 1.15;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -.025em;
+        text-wrap: balance;
+      }
+      .mobile-panel p {
+        margin: 0 auto 20px;
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 340px;
+      }
+      .mobile-join {
+        display: block;
+        padding: 15px 20px;
+        text-decoration: none;
+        color: #14170e;
+        background: var(--olive);
+        border: 1px solid #e0df9e;
+        border-radius: 5px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: .035em;
+        box-shadow: 0 4px 0 #11120b;
+      }
+      .mobile-join:hover { background: #d8dd89; }
+      .mobile-join:focus-visible {
+        outline: 3px solid var(--cream);
+        outline-offset: 4px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
   <main class="stage">
-    <section class="poster-wrap" id="posterWrap" aria-label="Bamboo Supply Co. recruitment poster">
-      <img class="poster" id="posterImage" src="poster.png" alt="Bamboo Supply Co. Foxhole recruitment poster with join options on a blackboard." />
-
-      <a class="hotspot join-btn" href="https://discord.gg/E2gFjJBUbz" aria-label="Join BSC Discord server">
-        <span class="sr-only">YES — JOIN BSC</span>
-      </a>
-
-      <a class="hotspot leave-btn" href="https://www.google.com" aria-label="Leave this page and go to Google">
-        <span class="sr-only">NO — TAKE ME AWAY</span>
+    <section class="poster" aria-label="Bamboo Supply Co. recruitment">
+      <img src="poster.png" width="1448" height="1086" alt="Bamboo Supply Co. — Together We Build. Together We Stand. Produce, stockpile, enable ops. Naval, rail, artillery and logistics. Train new players. Friendly, relaxed, IRL-first. Play at your pace.">
+      <a class="join-hotspot" href="https://discord.gg/E2gFjJBUbz" aria-label="Want to join BSC? Join our Discord server">
+        <span class="sr-only">Join BSC on Discord</span>
       </a>
     </section>
+    <section class="mobile-panel" aria-label="Join Bamboo Supply Co.">
+      <h1>Together We Build.<br>Together We Stand.</h1>
+      <p>Foxhole logistics, rail, naval and artillery operations. New players welcome. Real life comes first.</p>
+      <a class="mobile-join" href="https://discord.gg/E2gFjJBUbz">Join BSC on Discord</a>
+    </section>
   </main>
-
-  <script>
-    (function () {
-      const posterWrap = document.getElementById('posterWrap');
-      const posterImage = document.getElementById('posterImage');
-      let userMoved = false;
-
-      function markUserMoved() {
-        userMoved = true;
-      }
-
-      window.addEventListener('scroll', markUserMoved, { passive: true, once: true });
-      window.addEventListener('touchstart', markUserMoved, { passive: true, once: true });
-      window.addEventListener('wheel', markUserMoved, { passive: true, once: true });
-
-      function focusBlackboard(force) {
-        if (!posterWrap || !posterImage) return;
-        if (userMoved && !force) return;
-
-        const rect = posterWrap.getBoundingClientRect();
-        const pageX = window.scrollX || window.pageXOffset;
-        const pageY = window.scrollY || window.pageYOffset;
-        const posterLeft = rect.left + pageX;
-        const posterTop = rect.top + pageY;
-        const posterWidth = posterWrap.offsetWidth;
-        const posterHeight = posterImage.offsetHeight || posterWrap.offsetHeight;
-
-        if (!posterWidth || !posterHeight) return;
-
-        // Blackboard center based on poster proportions.
-        const targetCenterX = posterLeft + posterWidth * 0.62;
-        const targetCenterY = posterTop + posterHeight * 0.47;
-
-        let targetX = targetCenterX - (window.innerWidth * 0.5);
-        let targetY = targetCenterY - (window.innerHeight * 0.38);
-
-        const maxX = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
-        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-        targetX = Math.max(0, Math.min(targetX, maxX));
-        targetY = Math.max(0, Math.min(targetY, maxY));
-
-        window.scrollTo({ left: targetX, top: targetY, behavior: force ? 'auto' : 'smooth' });
-      }
-
-      function initFocus() {
-        focusBlackboard(true);
-      }
-
-      if (posterImage.complete) {
-        initFocus();
-      } else {
-        posterImage.addEventListener('load', initFocus, { once: true });
-      }
-
-      window.addEventListener('resize', function () {
-        if (!userMoved) {
-          focusBlackboard(true);
-        }
-      });
-    })();
-  </script>
 </body>
 </html>
